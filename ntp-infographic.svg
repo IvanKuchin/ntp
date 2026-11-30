@@ -1,0 +1,725 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2420" width="1200" height="2420" role="img" aria-labelledby="title desc">
+  <title id="title">The Evolution of Timekeeping, NTP Parameters, and PTP</title>
+  <desc id="desc">An infographic tracing timekeeping precision from mechanical wall clocks (0.1 s) and quartz crystals (1 ms) to atomic clocks, Network Time Protocol (NTP) parameters, and Precision Time Protocol (PTP, sub-microsecond).</desc>
+
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="headerBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="60%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+
+    <linearGradient id="indigoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+
+    <linearGradient id="spaceBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+
+    <!-- Soft card shadow -->
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+
+    <!-- Dense quartz wave pattern (6px cycle) -->
+    <pattern id="quartzWave" width="6" height="68" patternUnits="userSpaceOnUse">
+      <path d="M 0,34 Q 1.5,4 3,34 T 6,34" fill="none" stroke="#0284C7" stroke-width="1.35" opacity="0.88"/>
+    </pattern>
+
+    <!-- Ultra-dense atomic wave pattern (3px cycle) -->
+    <pattern id="atomicWave" width="3" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 0,14 Q 0.75,2 1.5,14 T 3,14" fill="none" stroke="#6366F1" stroke-width="1"/>
+    </pattern>
+
+    <!-- Arrow markers -->
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0,1 L 10,5 L 0,9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0,1 L 10,5 L 0,9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0,1 L 10,5 L 0,9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0,1 L 10,5 L 0,9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0,1 L 10,5 L 0,9 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: "Cascadia Code", "Fira Code", Consolas, "Courier New", monospace; }
+    .title { font-size: 32px; font-weight: 800; fill: #FFFFFF; letter-spacing: 0.4px; }
+    .subtitle { font-size: 15px; font-weight: 400; fill: #CBD5E1; }
+    .sec-title { font-size: 21px; font-weight: 700; fill: #0F172A; }
+    .sec-sub { font-size: 13px; font-weight: 500; fill: #475569; }
+    .pill-text { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+    .card-title { font-size: 15px; font-weight: 700; fill: #0F172A; }
+    .body { font-size: 13px; fill: #334155; }
+    .small { font-size: 11.5px; fill: #475569; }
+    .micro { font-size: 10.5px; fill: #64748B; }
+    .label-bold { font-size: 12px; font-weight: 700; fill: #1E293B; }
+  </style>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="2420" fill="#F1F5F9"/>
+
+  <!-- ===================================================================== -->
+  <!-- HEADER BANNER                                                         -->
+  <!-- ===================================================================== -->
+  <rect x="0" y="0" width="1200" height="156" fill="url(#headerBg)"/>
+  <!-- Subtle decorative grid dots -->
+  <g opacity="0.12" fill="#94A3B8">
+    <circle cx="1060" cy="30" r="2"/><circle cx="1085" cy="30" r="2"/><circle cx="1110" cy="30" r="2"/><circle cx="1135" cy="30" r="2"/><circle cx="1160" cy="30" r="2"/>
+    <circle cx="1060" cy="55" r="2"/><circle cx="1085" cy="55" r="2"/><circle cx="1110" cy="55" r="2"/><circle cx="1135" cy="55" r="2"/><circle cx="1160" cy="55" r="2"/>
+    <circle cx="1060" cy="80" r="2"/><circle cx="1085" cy="80" r="2"/><circle cx="1110" cy="80" r="2"/><circle cx="1135" cy="80" r="2"/><circle cx="1160" cy="80" r="2"/>
+  </g>
+
+  <text x="48" y="54" class="sans title">TIMEKEEPING PRECISION, NTP PARAMETERS &amp; PTP</text>
+  <text x="48" y="82" class="sans subtitle">From pendulum ticks to nanosecond hardware sync — how computers agree on what time it is</text>
+
+  <!-- Precision Roadmap Bar in Header -->
+  <g transform="translate(48, 102)">
+    <rect x="0" y="0" width="250" height="36" rx="8" fill="#D97706" fill-opacity="0.22" stroke="#F59E0B" stroke-width="1"/>
+    <text x="14" y="23" class="sans" font-size="12.5" font-weight="700" fill="#FDE68A">1. Wall Clock</text>
+    <text x="236" y="23" text-anchor="end" class="mono" font-size="12" fill="#FEF3C7">~0.1 s</text>
+
+    <line x1="256" y1="18" x2="278" y2="18" stroke="#64748B" stroke-width="2" marker-end="url(#arrowSlate)"/>
+
+    <rect x="284" y="0" width="250" height="36" rx="8" fill="#0284C7" fill-opacity="0.22" stroke="#38BDF8" stroke-width="1"/>
+    <text x="298" y="23" class="sans" font-size="12.5" font-weight="700" fill="#BAE6FD">2. Quartz Crystal</text>
+    <text x="520" y="23" text-anchor="end" class="mono" font-size="12" fill="#E0F2FE">~1 ms</text>
+
+    <line x1="540" y1="18" x2="562" y2="18" stroke="#64748B" stroke-width="2" marker-end="url(#arrowSlate)"/>
+
+    <rect x="568" y="0" width="250" height="36" rx="8" fill="#4F46E5" fill-opacity="0.28" stroke="#818CF8" stroke-width="1"/>
+    <text x="580" y="15" class="sans" font-size="11.5" font-weight="700" fill="#C7D2FE">3. Atomic (~1 ns)</text>
+    <text x="580" y="30" class="mono" font-size="10.5" fill="#E0E7FF">via NTP: ~1–10 ms WAN</text>
+
+    <line x1="824" y1="18" x2="846" y2="18" stroke="#64748B" stroke-width="2" marker-end="url(#arrowSlate)"/>
+
+    <rect x="852" y="0" width="252" height="36" rx="8" fill="#059669" fill-opacity="0.25" stroke="#34D399" stroke-width="1"/>
+    <text x="866" y="23" class="sans" font-size="12.5" font-weight="700" fill="#A7F3D0">4. PTP (IEEE 1588)</text>
+    <text x="1090" y="23" text-anchor="end" class="mono" font-size="12" fill="#D1FAE5">&lt; 100 ns</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: WALL CLOCK PRECISION                                       -->
+  <!-- ===================================================================== -->
+  <g transform="translate(40, 178)">
+    <rect x="0" y="0" width="1120" height="316" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <!-- Top accent bar -->
+    <rect x="0" y="0" width="1120" height="6" rx="3" fill="url(#amberGrad)"/>
+
+    <!-- Section Header -->
+    <rect x="24" y="22" width="38" height="38" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="43" y="47" text-anchor="middle" class="sans" font-size="17" font-weight="800" fill="#B45309">01</text>
+    <text x="76" y="39" class="sans sec-title">Mechanical Wall Clock — Tick-Tock Precision</text>
+    <text x="76" y="58" class="sans sec-sub">Pendulum / gear escapement: 1 full tick-tock wave = 1 second, with ~1/10 s (0.1 s) error</text>
+    <rect x="886" y="24" width="210" height="32" rx="16" fill="url(#amberGrad)"/>
+    <text x="991" y="45" text-anchor="middle" class="sans pill-text">Error: ~0.1 s (1/10 s)</text>
+
+    <!-- Left Panel: Sine Wave Diagram -->
+    <rect x="24" y="76" width="636" height="218" rx="10" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.2"/>
+    <text x="42" y="100" class="sans label-bold" fill="#92400E">1-SECOND TICK-TOCK WAVE (HILL-TO-HILL = 1.0 s · ERROR ≈ 1/10 s)</text>
+
+    <!-- 2-second ruler grid (x=52 to 602 => 550px = 2.0 s; 275px = 1.0 s; 27.5px = 0.1 s) -->
+    <g stroke="#FDE68A" stroke-width="1" stroke-dasharray="3,3">
+      <line x1="52" y1="115" x2="52" y2="236"/>
+      <line x1="189.5" y1="115" x2="189.5" y2="236"/>
+      <line x1="327" y1="115" x2="327" y2="236"/>
+      <line x1="464.5" y1="115" x2="464.5" y2="236"/>
+      <line x1="602" y1="115" x2="602" y2="236"/>
+    </g>
+
+    <!-- Shaded 0.1 s (1/10 sec) error band around Crest 2 (x = 395.75, width = 27.5px = 0.1 s) -->
+    <rect x="382" y="138" width="27.5" height="94" rx="4" fill="#EF4444" fill-opacity="0.16" stroke="#EF4444" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+    <!-- Zero baseline -->
+    <line x1="46" y1="184" x2="612" y2="184" stroke="#D97706" stroke-width="1" opacity="0.45"/>
+
+    <!-- Smooth 2-cycle sine wave across 550px (275px = 1.0 second per wave, amplitude = 36px) -->
+    <path d="M 52,184
+             c 50,-48 87.5,-48 137.5,0 c 50,48 87.5,48 137.5,0
+             c 50,-48 87.5,-48 137.5,0 c 50,48 87.5,48 137.5,0"
+          fill="none" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Highlighted Hill-to-Hill Bracket between Crest 1 (x=120.75) and Crest 2 (x=395.75) = 1.0 s -->
+    <circle cx="120.75" cy="148" r="5" fill="#B45309" stroke="#FFFFFF" stroke-width="1.5"/>
+    <circle cx="395.75" cy="148" r="5" fill="#B45309" stroke="#FFFFFF" stroke-width="1.5"/>
+    <line x1="120.75" y1="142" x2="120.75" y2="118" stroke="#B45309" stroke-width="1.5"/>
+    <line x1="395.75" y1="142" x2="395.75" y2="118" stroke="#B45309" stroke-width="1.5"/>
+    <line x1="124" y1="122" x2="392.5" y2="122" stroke="#B45309" stroke-width="1.8" marker-start="url(#arrowAmber)" marker-end="url(#arrowAmber)"/>
+    <rect x="174" y="110" width="168" height="23" rx="5" fill="#B45309"/>
+    <text x="258" y="125.5" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#FFFFFF">Hill-to-Hill = 1.0 sec (1 Hz)</text>
+
+    <!-- Error = 1/10 sec callout pointing to shaded band -->
+    <line x1="410" y1="158" x2="444" y2="144" stroke="#DC2626" stroke-width="1.5"/>
+    <rect x="444" y="128" width="160" height="28" rx="5" fill="#DC2626"/>
+    <text x="524" y="146" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#FFFFFF">Error ≈ 1/10 sec (0.1 s)</text>
+
+    <!-- 2-Second Axis Bar -->
+    <line x1="52" y1="242" x2="602" y2="242" stroke="#92400E" stroke-width="2"/>
+    <line x1="52" y1="236" x2="52" y2="248" stroke="#92400E" stroke-width="2"/>
+    <line x1="189.5" y1="238" x2="189.5" y2="246" stroke="#92400E" stroke-width="1.5"/>
+    <line x1="327" y1="236" x2="327" y2="248" stroke="#92400E" stroke-width="2"/>
+    <line x1="464.5" y1="238" x2="464.5" y2="246" stroke="#92400E" stroke-width="1.5"/>
+    <line x1="602" y1="236" x2="602" y2="248" stroke="#92400E" stroke-width="2"/>
+    <text x="52" y="264" text-anchor="middle" class="mono small" fill="#92400E">0.0 s</text>
+    <text x="189.5" y="264" text-anchor="middle" class="mono small" fill="#92400E">0.5 s</text>
+    <text x="327" y="264" text-anchor="middle" class="mono small" fill="#92400E">1.0 s</text>
+    <text x="464.5" y="264" text-anchor="middle" class="mono small" fill="#92400E">1.5 s</text>
+    <text x="602" y="264" text-anchor="middle" class="mono small" fill="#92400E">2.0 s</text>
+    <text x="327" y="284" text-anchor="middle" class="sans small" fill="#78350F">1 full wave per second — timing uncertainty is ~0.1 s (10% of a tick)</text>
+
+    <!-- Right Panel: Practical Use Cases -->
+    <rect x="680" y="76" width="416" height="218" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+
+    <!-- Simple Wall Clock Vector Icon -->
+    <g transform="translate(722, 124)">
+      <circle cx="0" cy="0" r="24" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+      <line x1="0" y1="0" x2="0" y2="-13" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="0" y1="0" x2="10" y2="5" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="2.5" fill="#92400E"/>
+    </g>
+
+    <text x="760" y="114" class="sans card-title">Good Enough For Human Life</text>
+    <text x="760" y="134" class="sans small">Human reaction time is ~200–250 ms, so 0.1 s feels instant.</text>
+
+    <g transform="translate(700, 162)">
+      <circle cx="8" cy="8" r="4" fill="#10B981"/>
+      <text x="20" y="12" class="sans body"><tspan font-weight="700">Opening &amp; closing stores</tspan> — 9:00 AM sharp</text>
+
+      <circle cx="8" cy="34" r="4" fill="#10B981"/>
+      <text x="20" y="38" class="sans body"><tspan font-weight="700">Baking &amp; cooking</tspan> — minutes, not milliseconds</text>
+
+      <circle cx="8" cy="60" r="4" fill="#10B981"/>
+      <text x="20" y="64" class="sans body"><tspan font-weight="700">Daily appointments &amp; local buses</tspan></text>
+
+      <circle cx="8" cy="92" r="4" fill="#EF4444"/>
+      <text x="20" y="96" class="sans body" fill="#991B1B"><tspan font-weight="700">Limitation:</tspan> Drifts seconds/day; unusable for</text>
+      <text x="20" y="113" class="sans small" fill="#991B1B">railways, computers, or high-speed coordination.</text>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 2: QUARTZ CLOCK                                               -->
+  <!-- ===================================================================== -->
+  <g transform="translate(40, 518)">
+    <rect x="0" y="0" width="1120" height="340" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <rect x="0" y="0" width="1120" height="6" rx="3" fill="url(#cyanGrad)"/>
+
+    <!-- Section Header -->
+    <rect x="24" y="22" width="38" height="38" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+    <text x="43" y="47" text-anchor="middle" class="sans" font-size="17" font-weight="800" fill="#0369A1">02</text>
+    <text x="76" y="39" class="sans sec-title">Quartz Crystal Clock — Millisecond Precision</text>
+    <text x="76" y="58" class="sans sec-sub">Piezoelectric crystal vibrates ~32,000 times per second (32 KHz)</text>
+    <rect x="886" y="24" width="210" height="32" rx="16" fill="url(#cyanGrad)"/>
+    <text x="991" y="45" text-anchor="middle" class="sans pill-text">Precision: ~1 ms (0.001 s)</text>
+
+    <!-- Left Panel: Dense Wave + Zoomed Loupe -->
+    <rect x="24" y="76" width="636" height="242" rx="10" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.2"/>
+    <text x="42" y="100" class="sans label-bold" fill="#075985">32 KHz (~32,000 WAVES) PACKED INTO A SINGLE 1-SECOND INTERVAL</text>
+
+    <!-- Dense quartz wave strip (550px = 1.0 s) -->
+    <rect x="52" y="152" width="550" height="68" fill="#E0F2FE" rx="4"/>
+    <rect x="52" y="152" width="550" height="68" fill="url(#quartzWave)"/>
+    <line x1="52" y1="186" x2="602" y2="186" stroke="#0369A1" stroke-width="0.8" opacity="0.4"/>
+
+    <!-- Magnifier highlight on wave + Zoomed callout box -->
+    <rect x="252" y="148" width="22" height="76" rx="3" fill="none" stroke="#0369A1" stroke-width="2"/>
+    <line x1="274" y1="148" x2="320" y2="122" stroke="#0369A1" stroke-width="1.3" stroke-dasharray="3,2"/>
+    <rect x="320" y="108" width="282" height="36" rx="6" fill="#0369A1"/>
+    <text x="461" y="124" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#FFFFFF">32 KHz (~32,000 waves/sec)</text>
+    <text x="461" y="138" text-anchor="middle" class="mono" font-size="10.5" fill="#BAE6FD">1 wave ≈ 31 µs → easily resolves 1 ms</text>
+
+    <!-- 1-Second Axis Bar -->
+    <line x1="52" y1="242" x2="602" y2="242" stroke="#075985" stroke-width="2"/>
+    <line x1="52" y1="236" x2="52" y2="248" stroke="#075985" stroke-width="2"/>
+    <line x1="327" y1="238" x2="327" y2="246" stroke="#075985" stroke-width="1.5"/>
+    <line x1="602" y1="236" x2="602" y2="248" stroke="#075985" stroke-width="2"/>
+    <text x="52" y="264" text-anchor="middle" class="mono small" fill="#075985">0.000 s</text>
+    <text x="327" y="264" text-anchor="middle" class="mono small" fill="#075985">0.500 s</text>
+    <text x="602" y="264" text-anchor="middle" class="mono small" fill="#075985">1.000 s</text>
+
+    <!-- Good For Strip inside left panel bottom -->
+    <rect x="42" y="278" width="600" height="28" rx="6" fill="#E0F2FE"/>
+    <text x="56" y="296" class="sans small" fill="#0C4A6E"><tspan font-weight="700">✓ Great for:</tspan> Train schedules, sports stopwatches, wristwatches, standalone PCs</text>
+
+    <!-- Right Panel: Moon Lander Miss Visualization -->
+    <rect x="680" y="76" width="416" height="242" rx="10" fill="url(#spaceBg)"/>
+    <!-- Stars -->
+    <g fill="#FFFFFF" opacity="0.7">
+      <circle cx="710" cy="100" r="1.2"/><circle cx="760" cy="92" r="1"/><circle cx="835" cy="108" r="1.3"/>
+      <circle cx="910" cy="95" r="1"/><circle cx="1040" cy="102" r="1.4"/><circle cx="730" cy="195" r="1"/>
+      <circle cx="885" cy="210" r="1.2"/><circle cx="1065" cy="190" r="1"/>
+    </g>
+
+    <text x="700" y="102" class="sans" font-size="13" font-weight="700" fill="#38BDF8">WHY 1 ms IS NOT ENOUGH FOR SPACE</text>
+
+    <!-- Spacecraft -->
+    <g transform="translate(724, 178)">
+      <polygon points="-12,-7 14,0 -12,7 -7,0" fill="#E2E8F0"/>
+      <circle cx="-12" cy="0" r="3" fill="#F59E0B"/>
+      <text x="0" y="24" text-anchor="middle" class="sans" font-size="10.5" fill="#94A3B8">Lander</text>
+    </g>
+
+    <!-- Intended path to Moon (green dashed) -->
+    <path d="M 744,178 Q 860,174 972,178" fill="none" stroke="#34D399" stroke-width="1.8" stroke-dasharray="4,4"/>
+
+    <!-- Actual missed path (red) -->
+    <path d="M 744,178 Q 865,156 1018,126" fill="none" stroke="#F87171" stroke-width="2.4" marker-end="url(#arrowRed)"/>
+
+    <!-- Moon -->
+    <g transform="translate(1008, 178)">
+      <circle cx="0" cy="0" r="28" fill="#CBD5E1"/>
+      <circle cx="-8" cy="-7" r="6" fill="#94A3B8" opacity="0.6"/>
+      <circle cx="10" cy="8" r="8" fill="#94A3B8" opacity="0.5"/>
+      <circle cx="6" cy="-12" r="4" fill="#94A3B8" opacity="0.5"/>
+      <text x="0" y="44" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#E2E8F0">Moon</text>
+    </g>
+
+    <!-- Miss distance bracket -->
+    <line x1="1008" y1="146" x2="1008" y2="128" stroke="#FCA5A5" stroke-width="1.5" stroke-dasharray="2,2"/>
+    <rect x="850" y="110" width="144" height="24" rx="5" fill="#DC2626"/>
+    <text x="922" y="126" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#FFFFFF">Misses by ~200 miles!</text>
+
+    <!-- Physics explanation box -->
+    <rect x="698" y="234" width="380" height="68" rx="8" fill="#FFFFFF" fill-opacity="0.08" stroke="#334155" stroke-width="1"/>
+    <text x="712" y="254" class="sans" font-size="12" font-weight="700" fill="#F8FAFC">Speed of Light × 1 ms Clock Error:</text>
+    <text x="712" y="273" class="mono" font-size="11.5" fill="#7DD3FC">186,282 mi/s × 0.001 s ≈ 186–200 miles</text>
+    <text x="712" y="291" class="sans" font-size="11" fill="#CBD5E1">Quartz also drifts ±10–50 ppm with temperature changes.</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 3: ATOMIC CLOCKS & NTP PARAMETERS                             -->
+  <!-- ===================================================================== -->
+  <g transform="translate(40, 882)">
+    <rect x="0" y="0" width="1120" height="888" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <rect x="0" y="0" width="1120" height="6" rx="3" fill="url(#indigoGrad)"/>
+
+    <!-- Section Header -->
+    <rect x="24" y="22" width="38" height="38" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+    <text x="43" y="47" text-anchor="middle" class="sans" font-size="17" font-weight="800" fill="#3730A3">03</text>
+    <text x="76" y="39" class="sans sec-title">Atomic Clocks &amp; NTP — Network Time Protocol</text>
+    <text x="76" y="58" class="sans sec-sub">Cesium-133 atomic clocks (~1 ns accuracy, 9.19 GHz); NTP distributes that time over IP (~1–10 ms)</text>
+    <rect x="752" y="24" width="152" height="32" rx="16" fill="#312E81"/>
+    <text x="828" y="44" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#FFFFFF">Atomic: ~1 ns (10⁻⁹ s)</text>
+    <rect x="912" y="24" width="184" height="32" rx="16" fill="url(#indigoGrad)"/>
+    <text x="1004" y="44" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#FFFFFF">NTP Net: ~1–10 ms WAN</text>
+
+    <!-- TOP ROW: Two Diagrams (Stratum Hierarchy + 4-Timestamp Exchange) -->
+    <!-- Left Diagram: Stratum Hierarchy -->
+    <rect x="24" y="76" width="522" height="226" rx="10" fill="#F8FAFC" stroke="#C7D2FE" stroke-width="1.2"/>
+    <text x="42" y="99" class="sans label-bold" fill="#3730A3">ATOMIC SOURCE &amp; NTP STRATUM HIERARCHY</text>
+
+    <!-- Stratum 0 -->
+    <rect x="42" y="112" width="150" height="58" rx="8" fill="#312E81"/>
+    <text x="117" y="131" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#FFFFFF">Stratum 0</text>
+    <text x="117" y="146" text-anchor="middle" class="sans" font-size="10.5" fill="#C7D2FE">Atomic / GPS (~1 ns)</text>
+    <rect x="56" y="153" width="122" height="11" fill="url(#atomicWave)" opacity="0.8"/>
+
+    <!-- Arrow 0 -> 1 -->
+    <line x1="192" y1="141" x2="218" y2="141" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrowIndigo)"/>
+
+    <!-- Stratum 1 -->
+    <rect x="224" y="112" width="136" height="58" rx="8" fill="#4F46E5"/>
+    <text x="292" y="135" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#FFFFFF">Stratum 1</text>
+    <text x="292" y="152" text-anchor="middle" class="sans" font-size="10.5" fill="#E0E7FF">Primary NTP Server</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <line x1="360" y1="141" x2="386" y2="141" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrowIndigo)"/>
+
+    <!-- Stratum 2 -->
+    <rect x="392" y="112" width="136" height="58" rx="8" fill="#818CF8"/>
+    <text x="460" y="135" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#FFFFFF">Stratum 2</text>
+    <text x="460" y="152" text-anchor="middle" class="sans" font-size="10.5" fill="#EEF2FF">Secondary / Pool</text>
+
+    <!-- Arrow 2 -> 3 (downwards) -->
+    <path d="M 460,170 L 460,192 L 380,192" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrowIndigo)"/>
+
+    <!-- Stratum 3..15 -->
+    <rect x="190" y="182" width="184" height="44" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+    <text x="282" y="201" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#3730A3">Stratum 3 … 15</text>
+    <text x="282" y="217" text-anchor="middle" class="sans" font-size="10.5" fill="#4338CA">Servers, Laptops, IoT</text>
+
+    <!-- Stratum 16 pill -->
+    <rect x="42" y="186" width="132" height="36" rx="8" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.2"/>
+    <text x="108" y="202" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#991B1B">Stratum 16</text>
+    <text x="108" y="216" text-anchor="middle" class="sans" font-size="10" fill="#B91C1C">Unsynchronized</text>
+
+    <!-- Atomic note at bottom -->
+    <rect x="42" y="242" width="486" height="46" rx="7" fill="#EEF2FF"/>
+    <text x="56" y="261" class="sans small" fill="#312E81"><tspan font-weight="700">Atomic Clock (~1 ns/day):</tspan> Cesium-133 at 9.19 GHz (&lt; 1 s drift in 100M+ yrs).</text>
+    <text x="56" y="278" class="sans small" fill="#4338CA"><tspan font-weight="700">NTP Bottleneck:</tspan> Network &amp; OS jitter limits delivery to ~1–10 ms WAN (&lt;1 ms LAN).</text>
+
+    <!-- Right Diagram: 4-Timestamp Packet Exchange -->
+    <rect x="566" y="76" width="530" height="226" rx="10" fill="#F8FAFC" stroke="#C7D2FE" stroke-width="1.2"/>
+    <text x="584" y="99" class="sans label-bold" fill="#3730A3">HOW NTP MEASURES TIME (4-TIMESTAMP EXCHANGE)</text>
+
+    <!-- Client & Server headers -->
+    <rect x="614" y="110" width="110" height="26" rx="6" fill="#E0E7FF" stroke="#6366F1"/>
+    <text x="669" y="127" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#312E81">NTP Client</text>
+
+    <rect x="936" y="110" width="110" height="26" rx="6" fill="#4F46E5"/>
+    <text x="991" y="127" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#FFFFFF">NTP Server</text>
+
+    <!-- Vertical timelines -->
+    <line x1="669" y1="136" x2="669" y2="236" stroke="#94A3B8" stroke-width="2"/>
+    <line x1="991" y1="136" x2="991" y2="236" stroke="#94A3B8" stroke-width="2"/>
+
+    <!-- Request arrow T1 -> T2 -->
+    <circle cx="669" cy="152" r="4.5" fill="#4F46E5"/>
+    <text x="656" y="156" text-anchor="end" class="mono" font-size="12" font-weight="700" fill="#312E81">T1</text>
+    <text x="656" y="169" text-anchor="end" class="sans micro">Origin</text>
+
+    <line x1="674" y1="153" x2="982" y2="177" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrowIndigo)"/>
+    <text x="830" y="159" text-anchor="middle" class="sans micro" fill="#4338CA" font-weight="700">UDP Port 123 Request</text>
+
+    <circle cx="991" cy="178" r="4.5" fill="#4F46E5"/>
+    <text x="1004" y="182" class="mono" font-size="12" font-weight="700" fill="#312E81">T2</text>
+    <text x="1004" y="194" class="sans micro">Receive</text>
+
+    <!-- Response arrow T3 -> T4 -->
+    <circle cx="991" cy="204" r="4.5" fill="#059669"/>
+    <text x="1004" y="208" class="mono" font-size="12" font-weight="700" fill="#065F46">T3</text>
+    <text x="1004" y="220" class="sans micro">Transmit</text>
+
+    <line x1="986" y1="205" x2="678" y2="227" stroke="#059669" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+    <text x="830" y="210" text-anchor="middle" class="sans micro" fill="#047857" font-weight="700">NTP Reply (carries T1, T2, T3)</text>
+
+    <circle cx="669" cy="228" r="4.5" fill="#059669"/>
+    <text x="656" y="232" text-anchor="end" class="mono" font-size="12" font-weight="700" fill="#065F46">T4</text>
+    <text x="656" y="244" text-anchor="end" class="sans micro">Dest</text>
+
+    <!-- Formulas Box -->
+    <rect x="584" y="246" width="494" height="44" rx="7" fill="#1E293B"/>
+    <text x="600" y="264" class="mono" font-size="11.5" fill="#A5B4FC">Offset θ = [(T2 − T1) + (T3 − T4)] / 2</text>
+    <text x="600" y="281" class="mono" font-size="11.5" fill="#6EE7B7">Delay  δ = (T4 − T1) − (T3 − T2)</text>
+    <text x="1064" y="272" text-anchor="end" class="sans" font-size="10.5" fill="#94A3B8">Assumes symmetric path</text>
+
+    <!-- MIDDLE SECTION: 8 CORE NTP PARAMETERS EXPLAINED -->
+    <text x="24" y="334" class="sans" font-size="16" font-weight="800" fill="#1E293B">KEY NTP PARAMETERS EXPLAINED</text>
+    <line x1="292" y1="329" x2="1096" y2="329" stroke="#E2E8F0" stroke-width="1.5"/>
+
+    <!-- Row 1 of Parameter Cards (y=350, height=180, width=256, gap=16) -->
+    <!-- Card 1: Offset -->
+    <g transform="translate(24, 350)">
+      <rect width="256" height="178" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+      <rect width="256" height="32" rx="10" fill="#EEF2FF"/>
+      <rect y="20" width="256" height="12" fill="#EEF2FF"/>
+      <text x="14" y="21" class="sans" font-size="13.5" font-weight="800" fill="#3730A3">1. Offset (θ)</text>
+      <text x="242" y="21" text-anchor="end" class="mono" font-size="11" fill="#4F46E5">ms</text>
+      <text x="14" y="54" class="sans body" font-weight="700">Clock error vs. server</text>
+      <text x="14" y="74" class="sans small">Difference between your local</text>
+      <text x="14" y="90" class="sans small">clock and the reference time.</text>
+      <text x="14" y="114" class="sans small"><tspan font-weight="700" fill="#059669">+val:</tspan> local clock is slow</text>
+      <text x="14" y="130" class="sans small"><tspan font-weight="700" fill="#DC2626">−val:</tspan> local clock is fast</text>
+      <rect x="14" y="144" width="228" height="22" rx="4" fill="#F1F5F9"/>
+      <text x="128" y="159" text-anchor="middle" class="mono micro" fill="#334155">Goal: drive |offset| → 0 ms</text>
+    </g>
+
+    <!-- Card 2: Delay -->
+    <g transform="translate(296, 350)">
+      <rect width="256" height="178" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+      <rect width="256" height="32" rx="10" fill="#EEF2FF"/>
+      <rect y="20" width="256" height="12" fill="#EEF2FF"/>
+      <text x="14" y="21" class="sans" font-size="13.5" font-weight="800" fill="#3730A3">2. Delay (δ)</text>
+      <text x="242" y="21" text-anchor="end" class="mono" font-size="11" fill="#4F46E5">ms (RTT)</text>
+      <text x="14" y="54" class="sans body" font-weight="700">Round-trip network time</text>
+      <text x="14" y="74" class="sans small">Total wire travel time minus</text>
+      <text x="14" y="90" class="sans small">server processing time (T3−T2).</text>
+      <text x="14" y="114" class="sans small">Lower delay = tighter bound on</text>
+      <text x="14" y="130" class="sans small">asymmetric routing error (≤ δ/2).</text>
+      <rect x="14" y="144" width="228" height="22" rx="4" fill="#F1F5F9"/>
+      <text x="128" y="159" text-anchor="middle" class="mono micro" fill="#334155">Typical: 0.5 ms LAN · 20 ms WAN</text>
+    </g>
+
+    <!-- Card 3: Jitter -->
+    <g transform="translate(568, 350)">
+      <rect width="256" height="178" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+      <rect width="256" height="32" rx="10" fill="#EEF2FF"/>
+      <rect y="20" width="256" height="12" fill="#EEF2FF"/>
+      <text x="14" y="21" class="sans" font-size="13.5" font-weight="800" fill="#3730A3">3. Jitter</text>
+      <text x="242" y="21" text-anchor="end" class="mono" font-size="11" fill="#4F46E5">ms (RMS)</text>
+      <text x="14" y="54" class="sans body" font-weight="700">Offset variance over time</text>
+      <text x="14" y="74" class="sans small">Measures how much consecutive</text>
+      <text x="14" y="90" class="sans small">offset samples fluctuate.</text>
+      <text x="14" y="114" class="sans small">Caused by router queues, Wi-Fi,</text>
+      <text x="14" y="130" class="sans small">and OS interrupt latency.</text>
+      <rect x="14" y="144" width="228" height="22" rx="4" fill="#F1F5F9"/>
+      <text x="128" y="159" text-anchor="middle" class="mono micro" fill="#334155">Lower jitter = cleaner clock lock</text>
+    </g>
+
+    <!-- Card 4: Stratum -->
+    <g transform="translate(840, 350)">
+      <rect width="256" height="178" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+      <rect width="256" height="32" rx="10" fill="#EEF2FF"/>
+      <rect y="20" width="256" height="12" fill="#EEF2FF"/>
+      <text x="14" y="21" class="sans" font-size="13.5" font-weight="800" fill="#3730A3">4. Stratum (st)</text>
+      <text x="242" y="21" text-anchor="end" class="mono" font-size="11" fill="#4F46E5">0 – 16</text>
+      <text x="14" y="54" class="sans body" font-weight="700">Hops from atomic truth</text>
+      <text x="14" y="74" class="sans small">Prevents timing loops and ranks</text>
+      <text x="14" y="90" class="sans small">proximity to a Stratum 0 source.</text>
+      <text x="14" y="114" class="sans small"><tspan font-weight="700">1–3:</tspan> normal synced servers</text>
+      <text x="14" y="130" class="sans small"><tspan font-weight="700" fill="#DC2626">16:</tspan> unsynchronized / invalid</text>
+      <rect x="14" y="144" width="228" height="22" rx="4" fill="#F1F5F9"/>
+      <text x="128" y="159" text-anchor="middle" class="mono micro" fill="#334155">Nearby Stratum 2 often beats far S1</text>
+    </g>
+
+    <!-- Row 2 of Parameter Cards (y=546) -->
+    <!-- Card 5: Dispersion -->
+    <g transform="translate(24, 546)">
+      <rect width="256" height="178" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+      <rect width="256" height="32" rx="10" fill="#EEF2FF"/>
+      <rect y="20" width="256" height="12" fill="#EEF2FF"/>
+      <text x="14" y="21" class="sans" font-size="13.5" font-weight="800" fill="#3730A3">5. Root Dispersion</text>
+      <text x="242" y="21" text-anchor="end" class="mono" font-size="11" fill="#4F46E5">ms</text>
+      <text x="14" y="54" class="sans body" font-weight="700">Worst-case error bound</text>
+      <text x="14" y="74" class="sans small">Maximum estimated error</text>
+      <text x="14" y="90" class="sans small">accumulated from Stratum 0.</text>
+      <text x="14" y="114" class="sans small">Grows linearly (~15 ppm) while</text>
+      <text x="14" y="130" class="sans small">waiting between server polls.</text>
+      <rect x="14" y="144" width="228" height="22" rx="4" fill="#F1F5F9"/>
+      <text x="128" y="159" text-anchor="middle" class="mono micro" fill="#334155">Sync Distance = disp + delay/2</text>
+    </g>
+
+    <!-- Card 6: Poll Interval -->
+    <g transform="translate(296, 546)">
+      <rect width="256" height="178" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+      <rect width="256" height="32" rx="10" fill="#EEF2FF"/>
+      <rect y="20" width="256" height="12" fill="#EEF2FF"/>
+      <text x="14" y="21" class="sans" font-size="13.5" font-weight="800" fill="#3730A3">6. Poll Interval</text>
+      <text x="242" y="21" text-anchor="end" class="mono" font-size="11" fill="#4F46E5">2ⁿ sec</text>
+      <text x="14" y="54" class="sans body" font-weight="700">Query cadence to server</text>
+      <text x="14" y="74" class="sans small">Configured via minpoll/maxpoll.</text>
+      <text x="14" y="90" class="sans small">Starts fast (64 s = 2⁶) at boot,</text>
+      <text x="14" y="114" class="sans small">then backs off to 1024 s (2¹⁰)</text>
+      <text x="14" y="130" class="sans small">once frequency is stabilized.</text>
+      <rect x="14" y="144" width="228" height="22" rx="4" fill="#F1F5F9"/>
+      <text x="128" y="159" text-anchor="middle" class="mono micro" fill="#334155">Default: 64 s (2⁶) → 1024 s (2¹⁰)</text>
+    </g>
+
+    <!-- Card 7: Reach -->
+    <g transform="translate(568, 546)">
+      <rect width="256" height="178" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+      <rect width="256" height="32" rx="10" fill="#EEF2FF"/>
+      <rect y="20" width="256" height="12" fill="#EEF2FF"/>
+      <text x="14" y="21" class="sans" font-size="13.5" font-weight="800" fill="#3730A3">7. Reach</text>
+      <text x="242" y="21" text-anchor="end" class="mono" font-size="11" fill="#4F46E5">octal 0–377</text>
+      <text x="14" y="54" class="sans body" font-weight="700">8-bit poll history register</text>
+      <text x="14" y="74" class="sans small">Each bit tracks whether one of</text>
+      <text x="14" y="90" class="sans small">the last 8 queries succeeded.</text>
+      <text x="14" y="114" class="sans small"><tspan font-weight="700" fill="#059669">377₈</tspan> = 11111111₂ (all 8 OK)</text>
+      <text x="14" y="130" class="sans small"><tspan font-weight="700" fill="#DC2626">000₈</tspan> = server unreachable</text>
+      <rect x="14" y="144" width="228" height="22" rx="4" fill="#F1F5F9"/>
+      <text x="128" y="159" text-anchor="middle" class="mono micro" fill="#334155">1 → 3 → 7 → 17 → 37 → 77 → 177 → 377</text>
+    </g>
+
+    <!-- Card 8: Drift / Frequency -->
+    <g transform="translate(840, 546)">
+      <rect width="256" height="178" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+      <rect width="256" height="32" rx="10" fill="#EEF2FF"/>
+      <rect y="20" width="256" height="12" fill="#EEF2FF"/>
+      <text x="14" y="21" class="sans" font-size="13.5" font-weight="800" fill="#3730A3">8. Drift / Freq</text>
+      <text x="242" y="21" text-anchor="end" class="mono" font-size="11" fill="#4F46E5">ppm</text>
+      <text x="14" y="54" class="sans body" font-weight="700">Local crystal speed error</text>
+      <text x="14" y="74" class="sans small">How fast or slow your PC's quartz</text>
+      <text x="14" y="90" class="sans small">runs in parts per million (ppm).</text>
+      <text x="14" y="114" class="sans small">NTP disciplines frequency &amp; saves</text>
+      <text x="14" y="130" class="sans small">it to a driftfile across reboots.</text>
+      <rect x="14" y="144" width="228" height="22" rx="4" fill="#F1F5F9"/>
+      <text x="128" y="159" text-anchor="middle" class="mono micro" fill="#334155">11.6 ppm ≈ 1 second drift / day</text>
+    </g>
+
+    <!-- Bottom Terminal Bar: ntpq -p Quick Reference -->
+    <rect x="24" y="746" width="1072" height="118" rx="10" fill="#0F172A"/>
+    <circle cx="44" cy="765" r="5" fill="#EF4444"/>
+    <circle cx="62" cy="765" r="5" fill="#F59E0B"/>
+    <circle cx="80" cy="765" r="5" fill="#10B981"/>
+    <text x="98" y="769" class="mono" font-size="11.5" fill="#94A3B8">$ ntpq -p   —   Mapping live NTP parameters</text>
+
+    <text x="42" y="797" class="mono" font-size="12.5" fill="#94A3B8">     remote               refid       st  t  when  poll  reach   delay    offset   jitter</text>
+    <text x="42" y="818" class="mono" font-size="12.5" fill="#F8FAFC"><tspan fill="#34D399" font-weight="700">*</tspan>time.cloudflare.com  10.16.8.12       <tspan fill="#A5B4FC" font-weight="700">3</tspan>  u    42   <tspan fill="#FCD34D" font-weight="700">256</tspan>    <tspan fill="#34D399" font-weight="700">377</tspan>   <tspan fill="#38BDF8" font-weight="700">12.410</tspan>   <tspan fill="#C084FC" font-weight="700">-0.382</tspan>    <tspan fill="#FB7185" font-weight="700">0.415</tspan></text>
+
+    <!-- Legend strip below terminal line -->
+    <text x="42" y="846" class="sans" font-size="11.5" fill="#CBD5E1">
+      <tspan fill="#34D399" font-weight="700">*</tspan> Active sync peer   ·   
+      <tspan fill="#A5B4FC" font-weight="700">st=3</tspan> Stratum   ·   
+      <tspan fill="#FCD34D" font-weight="700">poll=256s</tspan> Interval   ·   
+      <tspan fill="#34D399" font-weight="700">reach=377</tspan> 8/8 OK   ·   
+      <tspan fill="#38BDF8" font-weight="700">delay</tspan> RTT (ms)   ·   
+      <tspan fill="#C084FC" font-weight="700">offset</tspan> Clock error (ms)   ·   
+      <tspan fill="#FB7185" font-weight="700">jitter</tspan> Variance (ms)
+    </text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 4: PTP (PRECISION TIME PROTOCOL - IEEE 1588)                  -->
+  <!-- ===================================================================== -->
+  <g transform="translate(40, 1792)">
+    <rect x="0" y="0" width="1120" height="546" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <rect x="0" y="0" width="1120" height="6" rx="3" fill="url(#emeraldGrad)"/>
+
+    <!-- Section Header -->
+    <rect x="24" y="22" width="38" height="38" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+    <text x="43" y="47" text-anchor="middle" class="sans" font-size="17" font-weight="800" fill="#047857">04</text>
+    <text x="76" y="39" class="sans sec-title">PTP (IEEE 1588) — Nanosecond Hardware Synchronization</text>
+    <text x="76" y="58" class="sans sec-sub">1,000× to 10,000× more precise than NTP by moving timestamps into hardware and making switches time-aware</text>
+    <rect x="860" y="24" width="236" height="32" rx="16" fill="url(#emeraldGrad)"/>
+    <text x="978" y="45" text-anchor="middle" class="sans pill-text">PTP: &lt; 100 ns (Sub-µs)</text>
+
+    <!-- Visual Architecture Comparison: NTP vs PTP -->
+    <!-- Left: NTP Path -->
+    <rect x="24" y="76" width="522" height="178" rx="10" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1.2"/>
+    <text x="42" y="99" class="sans label-bold" fill="#9F1239">NTP: SOFTWARE TIMESTAMPING + UNAWARE SWITCHES</text>
+
+    <!-- Boxes for NTP path -->
+    <rect x="42" y="118" width="96" height="46" rx="7" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.5"/>
+    <text x="90" y="138" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#1E293B">NTP Server</text>
+    <text x="90" y="154" text-anchor="middle" class="sans micro">OS Daemon</text>
+
+    <line x1="138" y1="141" x2="174" y2="141" stroke="#E11D48" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+    <rect x="180" y="114" width="134" height="54" rx="7" fill="#475569"/>
+    <text x="247" y="136" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#FFFFFF">Standard Switch</text>
+    <text x="247" y="153" text-anchor="middle" class="sans" font-size="10" fill="#FCA5A5">Opaque queue delay!</text>
+
+    <line x1="314" y1="141" x2="350" y2="141" stroke="#E11D48" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+    <!-- Client stack -->
+    <rect x="356" y="110" width="172" height="68" rx="7" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.5"/>
+    <rect x="364" y="118" width="44" height="52" rx="5" fill="#E2E8F0"/>
+    <text x="386" y="148" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#334155">NIC</text>
+    <rect x="414" y="118" width="48" height="52" rx="5" fill="#FEE2E2"/>
+    <text x="438" y="142" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#991B1B">OS</text>
+    <text x="438" y="155" text-anchor="middle" class="sans" font-size="9.5" fill="#B91C1C">Jitter!</text>
+    <rect x="468" y="118" width="52" height="52" rx="5" fill="#E11D48"/>
+    <text x="494" y="140" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#FFFFFF">NTP</text>
+    <text x="494" y="154" text-anchor="middle" class="sans" font-size="9.5" fill="#FFE4E6">Stamp</text>
+
+    <text x="42" y="204" class="sans small" fill="#881337"><tspan font-weight="700">Bottleneck:</tspan> Packets wait in switch buffers, NIC rings, and OS kernel</text>
+    <text x="42" y="221" class="sans small" fill="#881337">before software records the timestamp → <tspan font-weight="700">~0.5–10 ms uncertainty.</tspan></text>
+    <text x="42" y="241" class="mono micro" fill="#9F1239">Works over any router &amp; public Internet (no special hardware required)</text>
+
+    <!-- Right: PTP Path -->
+    <rect x="566" y="76" width="530" height="178" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.2"/>
+    <text x="584" y="99" class="sans label-bold" fill="#065F46">PTP: HARDWARE NIC TIMESTAMPS + TIME-AWARE SWITCHES</text>
+
+    <!-- Boxes for PTP path -->
+    <rect x="584" y="118" width="102" height="46" rx="7" fill="#065F46"/>
+    <text x="635" y="138" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#FFFFFF">Grandmaster</text>
+    <text x="635" y="154" text-anchor="middle" class="sans" font-size="10" fill="#A7F3D0">GPS + HW Clock</text>
+
+    <line x1="686" y1="141" x2="720" y2="141" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowEmerald)"/>
+
+    <rect x="726" y="114" width="144" height="54" rx="7" fill="#059669"/>
+    <text x="798" y="135" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#FFFFFF">PTP Switch (TC/BC)</text>
+    <text x="798" y="152" text-anchor="middle" class="sans" font-size="10" fill="#D1FAE5">Adds residence time!</text>
+
+    <line x1="870" y1="141" x2="904" y2="141" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowEmerald)"/>
+
+    <!-- PTP Client stack -->
+    <rect x="910" y="110" width="168" height="68" rx="7" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5"/>
+    <rect x="918" y="118" width="58" height="52" rx="5" fill="#059669"/>
+    <text x="947" y="138" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#FFFFFF">NIC PHY</text>
+    <text x="947" y="153" text-anchor="middle" class="sans" font-size="9.5" fill="#D1FAE5">HW Stamp!</text>
+    <rect x="982" y="118" width="88" height="52" rx="5" fill="#F1F5F9"/>
+    <text x="1026" y="141" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#475569">OS / App</text>
+    <text x="1026" y="155" text-anchor="middle" class="sans" font-size="9.5" fill="#64748B">Zero OS jitter</text>
+
+    <text x="584" y="204" class="sans small" fill="#064E3B"><tspan font-weight="700">Breakthrough:</tspan> NIC hardware stamps frames right at the physical wire,</text>
+    <text x="584" y="221" class="sans small" fill="#064E3B">and Transparent Clocks subtract switch delay → <tspan font-weight="700">&lt; 100 ns precision.</tspan></text>
+    <text x="584" y="241" class="mono micro" fill="#047857">Messages: Sync · Follow_Up · Delay_Req · Delay_Resp (BMCA auto-elects master)</text>
+
+    <!-- Main Differences Comparison Table -->
+    <text x="24" y="284" class="sans" font-size="15" font-weight="800" fill="#1E293B">MAIN DIFFERENCES: NTP vs. PTP</text>
+
+    <g transform="translate(24, 298)">
+      <!-- Table Header -->
+      <rect x="0" y="0" width="1072" height="36" rx="8" fill="#1E293B"/>
+      <rect x="0" y="24" width="1072" height="12" fill="#1E293B"/>
+      <text x="18" y="23" class="sans" font-size="12.5" font-weight="700" fill="#E2E8F0">Dimension</text>
+      <text x="240" y="23" class="sans" font-size="12.5" font-weight="700" fill="#A5B4FC">NTP (RFC 5905)</text>
+      <text x="656" y="23" class="sans" font-size="12.5" font-weight="700" fill="#6EE7B7">PTP (IEEE 1588)</text>
+
+      <!-- Row 1 -->
+      <rect x="0" y="36" width="1072" height="36" fill="#F8FAFC"/>
+      <text x="18" y="59" class="sans label-bold">Typical Accuracy</text>
+      <text x="240" y="59" class="sans body">~1–10 ms (Internet/WAN) · ~0.5 ms (LAN)</text>
+      <text x="656" y="59" class="sans body" font-weight="700" fill="#047857">Sub-microsecond (&lt; 100 ns) on dedicated LAN</text>
+
+      <!-- Row 2 -->
+      <rect x="0" y="72" width="1072" height="36" fill="#FFFFFF"/>
+      <text x="18" y="95" class="sans label-bold">Timestamping Layer</text>
+      <text x="240" y="95" class="sans body">Software (OS kernel / user-space daemon)</text>
+      <text x="656" y="95" class="sans body">Hardware (NIC MAC / PHY chip at wire level)</text>
+
+      <!-- Row 3 -->
+      <rect x="0" y="108" width="1072" height="36" fill="#F8FAFC"/>
+      <text x="18" y="131" class="sans label-bold">Switch Support</text>
+      <text x="240" y="131" class="sans body">None needed — switches are opaque black boxes</text>
+      <text x="656" y="131" class="sans body">PTP-aware Boundary &amp; Transparent Clocks measure residence time</text>
+
+      <!-- Row 4 -->
+      <rect x="0" y="144" width="1072" height="36" fill="#FFFFFF"/>
+      <text x="18" y="167" class="sans label-bold">Topology &amp; Scope</text>
+      <text x="240" y="167" class="sans body">Stratum 0–15 hierarchy · UDP/123 · WAN &amp; LAN</text>
+      <text x="656" y="167" class="sans body">Grandmaster (BMCA) · L2 Ethernet / UDP Multicast · LAN</text>
+
+      <!-- Row 5 -->
+      <rect x="0" y="180" width="1072" height="38" rx="8" fill="#F8FAFC"/>
+      <rect x="0" y="180" width="1072" height="10" fill="#F8FAFC"/>
+      <text x="18" y="204" class="sans label-bold">Primary Use Cases</text>
+      <text x="240" y="204" class="sans body">Servers, logs, TLS certs, Kerberos auth, everyday IT</text>
+      <text x="656" y="204" class="sans body">5G telecom, HFT trading, power grids, robotics, particle physics</text>
+
+      <!-- Outer table border -->
+      <rect x="0" y="0" width="1072" height="218" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+      <!-- Vertical dividers -->
+      <line x1="224" y1="36" x2="224" y2="218" stroke="#E2E8F0" stroke-width="1"/>
+      <line x1="640" y1="36" x2="640" y2="218" stroke="#E2E8F0" stroke-width="1"/>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER SUMMARY BAR                                                    -->
+  <!-- ===================================================================== -->
+  <g transform="translate(40, 2356)">
+    <rect x="0" y="0" width="1120" height="44" rx="10" fill="#0F172A"/>
+    <text x="20" y="27" class="sans" font-size="12" font-weight="700" fill="#F8FAFC">PRECISION:</text>
+    <text x="108" y="27" class="mono" font-size="11.5" fill="#FDE68A">10⁻¹ s (Wall)</text>
+    <text x="212" y="27" class="sans" font-size="12" fill="#64748B">→</text>
+    <text x="232" y="27" class="mono" font-size="11.5" fill="#7DD3FC">10⁻³ s (Quartz 32 KHz)</text>
+    <text x="408" y="27" class="sans" font-size="12" fill="#64748B">→</text>
+    <text x="428" y="27" class="mono" font-size="11.5" fill="#C7D2FE">10⁻⁹ s (Atomic)</text>
+    <text x="550" y="27" class="sans" font-size="12" fill="#64748B">│</text>
+    <text x="568" y="27" class="sans" font-size="11.5" font-weight="700" fill="#94A3B8">SYNC:</text>
+    <text x="614" y="27" class="mono" font-size="11.5" fill="#A5B4FC">NTP ~1–10 ms (WAN)</text>
+    <text x="768" y="27" class="sans" font-size="12" fill="#64748B">vs</text>
+    <text x="792" y="27" class="mono" font-size="11.5" fill="#6EE7B7">PTP &lt;100 ns (HW LAN)</text>
+    <text x="1100" y="27" text-anchor="end" class="sans" font-size="11" fill="#94A3B8">10⁸× clock leap</text>
+  </g>
+</svg>
