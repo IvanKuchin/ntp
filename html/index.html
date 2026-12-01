@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timekeeping Precision, NTP Parameters &amp; PTP — Interactive</title>
+  <meta name="description"
+    content="Interactive guide tracing timekeeping precision from mechanical wall clocks and quartz crystals to atomic clocks, NTP parameters and PTP (IEEE 1588).">
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="wrap">
+      <h1>Timekeeping Precision, NTP Parameters &amp; PTP</h1>
+      <p>From pendulum ticks to nanosecond hardware sync — how computers agree on what time it is</p>
+      <nav class="roadmap" aria-label="Precision roadmap">
+        <a href="#wall" class="amber"><span>1. Wall Clock</span><span>~0.1 s</span></a>
+        <a href="#quartz" class="cyan"><span>2. Quartz Crystal</span><span>~1 ms</span></a>
+        <a href="#ntp" class="indigo"><span>3. Atomic + NTP</span><span>~1–10 ms WAN</span></a>
+        <a href="#ptp" class="emerald"><span>4. PTP (IEEE 1588)</span><span>&lt; 100 ns</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="wrap">
+      <nav aria-label="Sections">
+        <a href="#wall" class="amber">01</a><a href="#quartz" class="cyan">02</a><a href="#ntp" class="indigo">03</a><a
+          href="#ptp" class="emerald">04</a>
+      </nav>
+      <button class="btn" id="expandAll" type="button">Expand all</button>
+      <button class="btn" id="collapseAll" type="button">Collapse all</button>
+      <button class="btn" id="themeBtn" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+
+    <!-- ================= 01 WALL CLOCK ================= -->
+    <details class="section amber" id="wall" open>
+      <summary>
+        <span class="num">01</span>
+        <span class="titles">
+          <h2>Mechanical Wall Clock — Tick-Tock Precision</h2>
+          <span class="sub">Pendulum / gear escapement: 1 full tick-tock wave = 1 second, with ~1/10 s (0.1 s)
+            error</span>
+        </span>
+        <span class="pills"><span class="pill">Error: ~0.1 s (1/10 s)</span></span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="section-body grid-2">
+        <div class="panel">
+          <p class="label">1-second tick-tock wave (hill-to-hill = 1.0 s · error ≈ 1/10 s)</p>
+          <div class="wave-row">
+            <svg viewBox="0 0 610 245" role="img"
+              aria-label="Animated 1 Hz sine wave over a 2-second axis with a 0.1 second error band">
+              <g class="wave-grid">
+                <line x1="30" y1="60" x2="30" y2="200" />
+                <line x1="167.5" y1="60" x2="167.5" y2="200" />
+                <line x1="305" y1="60" x2="305" y2="200" />
+                <line x1="442.5" y1="60" x2="442.5" y2="200" />
+                <line x1="580" y1="60" x2="580" y2="200" />
+              </g>
+              <g id="errGroup">
+                <rect class="err-band" x="360" y="62" width="27.5" height="130" rx="4" />
+                <line x1="388" y1="86" x2="420" y2="72" stroke="#DC2626" stroke-width="1.5" />
+                <rect x="420" y="58" width="150" height="26" rx="5" fill="#DC2626" />
+                <text class="err-text" x="495" y="75.5" text-anchor="middle">Error ≈ 1/10 s (0.1 s)</text>
+              </g>
+              <line class="wave-base" x1="24" y1="130" x2="586" y2="130" />
+              <path id="wavePath" />
+              <path class="bracket" d="M98.75 52 V40 H373.75 V52" />
+              <text class="bracket-text" x="236.25" y="32" text-anchor="middle">Hill-to-Hill = 1.0 s (1 Hz)</text>
+              <circle id="waveCursor" r="8" cx="98.75" cy="75" />
+              <line class="axis" x1="30" y1="210" x2="580" y2="210" />
+              <g class="axis">
+                <line x1="30" y1="204" x2="30" y2="216" />
+                <line x1="167.5" y1="206" x2="167.5" y2="214" />
+                <line x1="305" y1="204" x2="305" y2="216" />
+                <line x1="442.5" y1="206" x2="442.5" y2="214" />
+                <line x1="580" y1="204" x2="580" y2="216" />
+              </g>
+              <text class="axis-label" x="30" y="234" text-anchor="middle">0.0 s</text>
+              <text class="axis-label" x="167.5" y="234" text-anchor="middle">0.5 s</text>
+              <text class="axis-label" x="305" y="234" text-anchor="middle">1.0 s</text>
+              <text class="axis-label" x="442.5" y="234" text-anchor="middle">1.5 s</text>
+              <text class="axis-label" x="580" y="234" text-anchor="middle">2.0 s</text>
+            </svg>
+            <div class="pend-box">
+              <svg viewBox="0 0 140 200" aria-label="Swinging pendulum synced to the wave">
+                <rect x="40" y="4" width="60" height="10" rx="3" style="fill:var(--ink)" />
+                <g id="pendulum">
+                  <line x1="70" y1="14" x2="70" y2="150" />
+                  <circle cx="70" cy="162" r="16" />
+                </g>
+              </svg>
+              <span id="tickLabel" aria-live="off">TICK</span>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn primary" id="wavePlay" type="button" aria-pressed="true">❚❚ Pause</button>
+            <label><input type="checkbox" id="waveErr" checked> Show 0.1 s error band</label>
+            <label><input type="checkbox" id="waveSound"> Tick-tock sound</label>
+          </div>
+          <p class="note">1 full wave per second — timing uncertainty is ~0.1 s (10% of a tick).</p>
+        </div>
+
+        <div class="panel neutral">
+          <div class="row" style="gap:14px;flex-wrap:nowrap">
+            <svg viewBox="-50 -50 100 100" style="width:72px;flex:none" role="img"
+              aria-label="Analog clock showing your local time">
+              <circle class="clock-face" r="46" />
+              <g id="clockTicks"></g>
+              <line id="hHand" x1="0" y1="4" x2="0" y2="-22" stroke-width="4" />
+              <line id="mHand" x1="0" y1="6" x2="0" y2="-34" stroke-width="2.5" />
+              <line id="sHand" x1="0" y1="8" x2="0" y2="-38" />
+              <circle r="3" style="fill:var(--ink)" />
+            </svg>
+            <div>
+              <strong>Good Enough For Human Life</strong>
+              <div class="note" style="margin:2px 0 0">Human reaction time is ~200–250 ms, so 0.1 s feels instant. <span
+                  class="muted">(That's your local time, by the way.)</span></div>
+            </div>
+          </div>
+          <ul class="uses">
+            <li><span><strong>Opening &amp; closing stores</strong> — 9:00 AM sharp</span></li>
+            <li><span><strong>Baking &amp; cooking</strong> — minutes, not milliseconds</span></li>
+            <li><span><strong>Daily appointments &amp; local buses</strong></span></li>
+            <li class="bad"><span><strong>Limitation:</strong> Drifts seconds/day; unusable for railways, computers, or
+                high-speed coordination.</span></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <!-- ================= 02 QUARTZ ================= -->
+    <details class="section cyan" id="quartz" open>
+      <summary>
+        <span class="num">02</span>
+        <span class="titles">
+          <h2>Quartz Crystal Clock — Millisecond Precision</h2>
+          <span class="sub">Piezoelectric crystal vibrates 32,768 times per second (32 kHz)</span>
+        </span>
+        <span class="pills"><span class="pill">Precision: ~1 ms (0.001 s)</span></span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="section-body grid-2">
+        <div class="panel">
+          <p class="label">Zoom into 32 kHz — ~32,000 waves packed into one second</p>
+          <canvas id="quartzCanvas" aria-label="32,768 Hz quartz oscillation at the selected zoom level"></canvas>
+          <div class="q-axis"><span>0</span><span id="qAx1">0.5 s</span><span id="qAx2">1 s</span></div>
+          <div class="slider">
+            <span>Zoom (time window)</span><output id="qWin">1 s</output>
+            <input type="range" id="quartzZoom" min="0" max="100" value="0" aria-label="Zoom time window">
+          </div>
+          <div class="stats">
+            <div class="stat"><small>Waves visible</small><b id="qCycles">32,768</b></div>
+            <div class="stat"><small>1 wave lasts</small><b>30.5 µs</b></div>
+            <div class="stat"><small>Waves per 1 ms</small><b>≈ 32.8</b></div>
+          </div>
+          <p class="note" id="qHint">Drag the zoom slider right — individual waves appear around the 1 ms window
+            (shaded).</p>
+          <p class="note"><strong>✓ Great for:</strong> train schedules, sports stopwatches, wristwatches, standalone
+            PCs. Quartz drifts <span data-tip="parts per million: 1 ppm = 1 µs of error per second ≈ 86 ms/day"
+              tabindex="0">±10–50 ppm</span> with temperature — try the drift calculator in card 8 below.</p>
+        </div>
+
+        <div class="panel space">
+          <p class="label">Why 1 ms is not enough for space</p>
+          <svg viewBox="0 0 400 190" role="img"
+            aria-label="A lander aimed at the Moon misses by a distance proportional to clock error">
+            <g fill="#fff" opacity=".7">
+              <circle cx="20" cy="20" r="1.2" />
+              <circle cx="80" cy="12" r="1" />
+              <circle cx="150" cy="28" r="1.3" />
+              <circle cx="230" cy="15" r="1" />
+              <circle cx="370" cy="22" r="1.4" />
+              <circle cx="40" cy="165" r="1" />
+              <circle cx="200" cy="175" r="1.2" />
+              <circle cx="380" cy="170" r="1" />
+            </g>
+            <path d="M 64,118 Q 190,114 300,118" fill="none" stroke="#34D399" stroke-width="1.8"
+              stroke-dasharray="4 4" />
+            <path id="missPath" fill="none" stroke="#F87171" stroke-width="2.4" />
+            <g transform="translate(50,118)">
+              <polygon points="-12,-7 14,0 -12,7 -7,0" fill="#E2E8F0" />
+              <circle cx="-12" r="3" fill="#F59E0B" />
+              <text y="24" text-anchor="middle" font-size="10.5" fill="#94A3B8">Lander</text>
+            </g>
+            <g transform="translate(330,118)">
+              <circle r="28" fill="#CBD5E1" />
+              <circle cx="-8" cy="-7" r="6" fill="#94A3B8" opacity=".6" />
+              <circle cx="10" cy="8" r="8" fill="#94A3B8" opacity=".5" />
+              <circle cx="6" cy="-12" r="4" fill="#94A3B8" opacity=".5" />
+              <text y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#E2E8F0">Moon</text>
+            </g>
+            <rect x="120" y="36" width="200" height="24" rx="5" fill="#DC2626" />
+            <text id="missLbl" x="220" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">Off by
+              ~300 km</text>
+          </svg>
+          <div class="slider">
+            <span>Clock error</span><output id="moonErrVal">1 ms</output>
+            <input type="range" id="moonErr" min="-9" max="-2" step="0.01" value="-3"
+              aria-label="Clock error, logarithmic">
+          </div>
+          <div class="formula">Speed of light × clock error = ranging error<br><b id="moonDist">300 km (186 mi)</b>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ================= 03 ATOMIC & NTP ================= -->
+    <details class="section indigo" id="ntp" open>
+      <summary>
+        <span class="num">03</span>
+        <span class="titles">
+          <h2>Atomic Clocks &amp; NTP — Network Time Protocol</h2>
+          <span class="sub">Cesium-133 atomic clocks (~1 ns, 9.19 GHz); NTP distributes that time over IP (~1–10
+            ms)</span>
+        </span>
+        <span class="pills"><span class="pill dark">Atomic: ~1 ns</span><span class="pill">NTP: ~1–10 ms
+            WAN</span></span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="section-body">
+        <div class="grid-even">
+          <div class="panel neutral">
+            <p class="label">Atomic source &amp; NTP stratum hierarchy — click a stratum</p>
+            <div class="strata" role="group" aria-label="Strata">
+              <button type="button" class="strat" data-s="0"><b>Stratum 0</b>Atomic / GPS</button>
+              <button type="button" class="strat" data-s="1"><b>Stratum 1</b>Primary server</button>
+              <button type="button" class="strat" data-s="2"><b>Stratum 2</b>Secondary / pool</button>
+              <button type="button" class="strat" data-s="3"><b>Stratum 3…15</b>Servers, laptops, IoT</button>
+              <button type="button" class="strat s16" data-s="16"><b>Stratum 16</b>Unsynchronized</button>
+            </div>
+            <div id="stratInfo" aria-live="polite"></div>
+            <p class="note"><strong>Atomic clock:</strong> Cesium-133 at 9,192,631,770 Hz defines the SI second (&lt; 1
+              s drift in 100M+ years).<br>
+              <strong>NTP bottleneck:</strong> network &amp; OS jitter limits delivery to ~1–10 ms WAN (&lt; 1 ms LAN).
+            </p>
+          </div>
+
+          <div class="panel neutral">
+            <p class="label">NTP offset / delay calculator (4-timestamp exchange)</p>
+            <svg class="ntp-svg" viewBox="0 0 520 290" role="img"
+              aria-label="Sequence diagram of an NTP request and reply with timestamps">
+              <rect class="host" x="60" y="10" width="120" height="30" rx="6" /><text class="host-text" x="120" y="30"
+                text-anchor="middle">NTP Client</text>
+              <rect class="host" x="340" y="10" width="120" height="30" rx="6" /><text class="host-text" x="400" y="30"
+                text-anchor="middle">NTP Server</text>
+              <line class="tl" x1="120" y1="44" x2="120" y2="275" />
+              <line class="tl" x1="400" y1="44" x2="400" y2="275" />
+              <line id="reqLine" class="req" />
+              <line id="repLine" class="rep" />
+              <line id="procLine" class="proc" x1="400" x2="400" />
+              <text id="reqTxt" class="mini" text-anchor="middle">UDP/123 request</text>
+              <text id="repTxt" class="mini" text-anchor="middle">reply (carries T1, T2, T3)</text>
+              <circle id="p1" class="pt" r="5" fill="#6366F1" cx="120" />
+              <circle id="p2" class="pt" r="5" fill="#6366F1" cx="400" />
+              <circle id="p3" class="pt" r="5" fill="#10B981" cx="400" />
+              <circle id="p4" class="pt" r="5" fill="#10B981" cx="120" />
+              <text id="l1" class="tlabel" x="108" text-anchor="end"></text><text id="l2" class="tlabel" x="412"></text>
+              <text id="l3" class="tlabel" x="412"></text><text id="l4" class="tlabel" x="108" text-anchor="end"></text>
+              <circle id="pkt" class="pkt req" cx="120" cy="70" r="7" />
+            </svg>
+            <div class="presets" role="group" aria-label="Presets">
+              <button class="btn sm" type="button" data-preset="lan">LAN</button>
+              <button class="btn sm" type="button" data-preset="wan">WAN</button>
+              <button class="btn sm" type="button" data-preset="asym">Asymmetric route</button>
+              <button class="btn sm" type="button" data-preset="fast">Clock way fast</button>
+            </div>
+            <div class="slider"><span>True offset (server − client)</span><output id="oOff"></output><input type="range"
+                id="sOff" min="-200" max="200" step="0.1" aria-label="True offset"></div>
+            <div class="slider"><span>Outbound delay (client → server)</span><output id="oOut"></output><input
+                type="range" id="sOut" min="0" max="150" step="0.05" aria-label="Outbound delay"></div>
+            <div class="slider"><span>Return delay (server → client)</span><output id="oRet"></output><input
+                type="range" id="sRet" min="0" max="150" step="0.05" aria-label="Return delay"></div>
+            <div class="slider"><span>Server processing (T3 − T2)</span><output id="oProc"></output><input type="range"
+                id="sProc" min="0" max="20" step="0.01" aria-label="Server processing time"></div>
+            <div class="tgrid">
+              <label>T1 (ms)<input type="number" step="0.001" id="t1"></label>
+              <label>T2 (ms)<input type="number" step="0.001" id="t2"></label>
+              <label>T3 (ms)<input type="number" step="0.001" id="t3"></label>
+              <label>T4 (ms)<input type="number" step="0.001" id="t4"></label>
+            </div>
+            <div class="stats">
+              <div class="stat"><small>Offset θ</small><b id="rTheta">—</b></div>
+              <div class="stat"><small>Delay δ</small><b id="rDelta">—</b></div>
+              <div class="stat"><small>Error bound</small><b id="rBound">—</b></div>
+              <div class="stat" id="truthStat"><small>Asymmetry error</small><b id="rErr">—</b></div>
+            </div>
+            <div class="formulas" id="formulas"></div>
+            <div class="verdict" id="verdict" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <h3 class="h3">Key NTP parameters explained</h3>
+        <div class="cards">
+          <article class="card">
+            <header>
+              <h4>1. Offset (θ)</h4><span>ms</span>
+            </header>
+            <div class="cb">
+              <p><strong>Clock error vs. server</strong></p>
+              <p>Difference between your local clock and the reference time.</p>
+              <p><span class="pos">+val:</span> local clock is slow<br><span class="neg">−val:</span> local clock is
+                fast</p>
+              <p class="muted">Play with it in the calculator above.</p>
+              <div class="foot">Goal: drive |offset| → 0 ms</div>
+            </div>
+          </article>
+          <article class="card">
+            <header>
+              <h4>2. Delay (δ)</h4><span>ms (RTT)</span>
+            </header>
+            <div class="cb">
+              <p><strong>Round-trip network time</strong></p>
+              <p>Total wire travel time minus server processing time (T3−T2).</p>
+              <p>Lower delay = tighter bound on asymmetric routing error (≤ δ/2). Try the <em>Asymmetric route</em>
+                preset.</p>
+              <div class="foot">Typical: 0.5 ms LAN · 20 ms WAN</div>
+            </div>
+          </article>
+          <article class="card">
+            <header>
+              <h4>3. Jitter</h4><span>ms (RMS)</span>
+            </header>
+            <div class="cb">
+              <p><strong>Offset variance over time</strong> — caused by router queues, Wi-Fi, and OS interrupt latency.
+              </p>
+              <svg id="jSvg" viewBox="0 0 228 60" aria-label="Live offset samples">
+                <line x1="0" y1="30" x2="228" y2="30" />
+                <path id="jPath" />
+              </svg>
+              <div class="slider"><span>Network noise</span><output id="jNoiseVal"></output><input type="range"
+                  id="jNoise" min="0.05" max="5" step="0.05" value="1" aria-label="Network noise"></div>
+              <div class="foot">RMS jitter: <b id="jRms">—</b></div>
+            </div>
+          </article>
+          <article class="card">
+            <header>
+              <h4>4. Stratum (st)</h4><span>0 – 16</span>
+            </header>
+            <div class="cb">
+              <p><strong>Hops from atomic truth</strong></p>
+              <p>Prevents timing loops and ranks proximity to a Stratum 0 source.</p>
+              <p><strong>1–3:</strong> normal synced servers<br><span class="neg">16:</span> unsynchronized / invalid
+              </p>
+              <div class="foot">Nearby Stratum 2 often beats far S1</div>
+            </div>
+          </article>
+          <article class="card">
+            <header>
+              <h4>5. Root Dispersion</h4><span>ms</span>
+            </header>
+            <div class="cb">
+              <p><strong>Worst-case error bound</strong> accumulated from Stratum 0. Grows ~15 ppm while waiting between
+                polls.</p>
+              <div class="slider"><span>Time since last update</span><output id="dTVal"></output><input type="range"
+                  id="dT" min="0" max="1024" step="1" value="64" aria-label="Seconds since last update"></div>
+              <div class="bar"><i id="dBar"></i></div>
+              <p>Dispersion <b class="mono" id="dDisp">—</b> · Sync distance <b class="mono" id="dDist">—</b></p>
+              <div class="foot">Sync distance = disp + δ/2 (δ from calculator)</div>
+            </div>
+          </article>
+          <article class="card">
+            <header>
+              <h4>6. Poll Interval</h4><span>2ⁿ sec</span>
+            </header>
+            <div class="cb">
+              <p><strong>Query cadence to server</strong>, set via minpoll / maxpoll. Starts fast, backs off once
+                frequency stabilizes.</p>
+              <div class="slider"><span>n (log₂ seconds)</span><output id="pNVal"></output><input type="range" id="pN"
+                  min="4" max="17" step="1" value="6" aria-label="Poll exponent"></div>
+              <p>2<sup id="pExp">6</sup> = <b class="mono" id="pSec">—</b> (<span id="pHuman"></span>) · <span
+                  id="pPerDay"></span> polls/day</p>
+              <div class="foot" id="pNote">Default: 64 s (2⁶) → 1024 s (2¹⁰)</div>
+            </div>
+          </article>
+          <article class="card">
+            <header>
+              <h4>7. Reach</h4><span>octal 0–377</span>
+            </header>
+            <div class="cb">
+              <p><strong>8-bit poll history register</strong> — oldest left, newest right. Click bits or simulate polls.
+              </p>
+              <div class="bits" id="reachBits" role="group" aria-label="Reach register bits"></div>
+              <div class="row">
+                <button class="btn sm" type="button" id="reachOk">✓ Poll OK</button>
+                <button class="btn sm" type="button" id="reachFail">✗ Poll lost</button>
+                <button class="btn sm" type="button" id="reachReset">Reset</button>
+              </div>
+              <p>reach = <b class="mono" id="reachOct">0</b>₈ = <span class="mono" id="reachBin">00000000</span>₂ —
+                <span id="reachStatus"></span></p>
+              <div class="foot">1 → 3 → 7 → 17 → 37 → 77 → 177 → 377</div>
+            </div>
+          </article>
+          <article class="card">
+            <header>
+              <h4>8. Drift / Freq</h4><span>ppm</span>
+            </header>
+            <div class="cb">
+              <p><strong>Local crystal speed error</strong> in parts per million. NTP disciplines frequency &amp; saves
+                it to a driftfile.</p>
+              <div class="slider"><span>Crystal error</span><output id="dPVal"></output><input type="range" id="dP"
+                  min="0" max="100" step="0.1" value="11.6" aria-label="Drift in ppm"></div>
+              <p>Per day <b class="mono" id="dDay">—</b> · month <b class="mono" id="dMonth">—</b> · year <b
+                  class="mono" id="dYear">—</b></p>
+              <div class="foot">11.6 ppm ≈ 1 second drift / day</div>
+            </div>
+          </article>
+        </div>
+
+        <div class="term" id="term">
+          <div class="dots"><i style="background:#EF4444"></i><i style="background:#F59E0B"></i><i
+              style="background:#10B981"></i>&nbsp;$ ntpq -p — hover any column</div>
+          <pre>     <span data-k="remote">remote</span>           <span data-k="refid">refid</span>      <span data-k="st">st</span> <span data-k="t">t</span> <span data-k="when">when</span> <span data-k="poll">poll</span> <span data-k="reach">reach</span>   <span data-k="delay">delay</span>   <span data-k="offset">offset</span>  <span data-k="jitter">jitter</span>
+==============================================================================
+<span class="k-sel" data-k="sel" tabindex="0">*</span><span data-k="remote" tabindex="0">time.cloudflare</span> <span data-k="refid" tabindex="0">10.16.8.12</span>       <span class="k-st" data-k="st" tabindex="0">3</span> <span data-k="t" tabindex="0">u</span>   <span data-k="when" tabindex="0">42</span>  <span class="k-poll" data-k="poll" tabindex="0">256</span>   <span class="k-reach" data-k="reach" tabindex="0">377</span>  <span class="k-delay" data-k="delay" tabindex="0">12.410</span>   <span class="k-offset" data-k="offset" tabindex="0">-0.382</span>   <span class="k-jitter" data-k="jitter" tabindex="0">0.415</span></pre>
+          <div class="term-info" id="termInfo" aria-live="polite">Hover or tab through the columns to decode them.</div>
+          <ul class="legend">
+            <li data-k="sel"><span class="k-sel">*</span> Active sync peer</li>
+            <li data-k="st"><span class="k-st">st=3</span> Stratum</li>
+            <li data-k="poll"><span class="k-poll">poll=256s</span> Interval</li>
+            <li data-k="reach"><span class="k-reach">reach=377</span> 8/8 OK</li>
+            <li data-k="delay"><span class="k-delay">delay</span> RTT (ms)</li>
+            <li data-k="offset"><span class="k-offset">offset</span> Clock error (ms)</li>
+            <li data-k="jitter"><span class="k-jitter">jitter</span> Variance (ms)</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <!-- ================= 04 PTP ================= -->
+    <details class="section emerald" id="ptp" open>
+      <summary>
+        <span class="num">04</span>
+        <span class="titles">
+          <h2>PTP (IEEE 1588) — Nanosecond Hardware Synchronization</h2>
+          <span class="sub">1,000× to 10,000× more precise than NTP by moving timestamps into hardware and making
+            switches time-aware</span>
+        </span>
+        <span class="pills"><span class="pill">PTP: &lt; 100 ns (sub-µs)</span></span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="section-body">
+        <div class="panel">
+          <p class="label">NTP vs PTP precision slider — how precise do you need to be?</p>
+          <div class="scale" id="precScale">
+            <div class="track"></div>
+            <div id="precCursor"></div>
+          </div>
+          <div class="scale-ends"><span>1 s</span><span>1 ms</span><span>1 µs</span><span>1 ns</span></div>
+          <input type="range" id="prec" min="0" max="9" step="0.01" value="3"
+            aria-label="Required precision, logarithmic from 1 second to 1 nanosecond">
+          <div class="stats">
+            <div class="stat"><small>Required precision</small><b id="precVal">1 ms</b></div>
+            <div class="stat"><small>Light travels</small><b id="precLight">300 km</b></div>
+          </div>
+          <div class="grid-even" style="margin-top:14px">
+            <div>
+              <p class="label">Who can deliver it?</p>
+              <div class="chips" id="techChips"></div>
+              <div class="pick" id="precPick"></div>
+            </div>
+            <div>
+              <p class="label">What it unlocks</p>
+              <ul class="uses req" id="precUses"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-even" style="margin-top:20px">
+          <div class="panel arch ntp">
+            <p class="label">NTP: software timestamping + unaware switches</p>
+            <div class="chain">
+              <div class="node">NTP Server<small>OS daemon</small></div><span class="link"></span>
+              <div class="node slate">Standard switch<small>Opaque queue delay!</small></div><span class="link"></span>
+              <div class="node">NIC → <span style="color:var(--bad)">OS</span> → NTP<small>Stamp after OS jitter</small>
+              </div>
+            </div>
+            <div class="lane" aria-hidden="true"><span class="stop" style="left:37%"></span><span class="stop"
+                style="left:71%"></span><span class="pk"></span></div>
+            <div class="lane-labels"><span>send</span><span>queued in switch</span><span>OS
+                jitter</span><span>stamp</span></div>
+            <p><strong>Bottleneck:</strong> packets wait in switch buffers, NIC rings, and the OS kernel before software
+              records the timestamp → <strong>~0.5–10 ms uncertainty.</strong></p>
+            <p class="mono">Works over any router &amp; public Internet (no special hardware)</p>
+          </div>
+          <div class="panel arch ptp">
+            <p class="label">PTP: hardware NIC timestamps + time-aware switches</p>
+            <div class="chain">
+              <div class="node fill">Grandmaster<small>GPS + HW clock</small></div><span class="link"></span>
+              <div class="node fill"><span
+                  data-tip="Transparent Clock adds its residence time to a correction field; Boundary Clock terminates and re-serves PTP"
+                  tabindex="0">PTP switch (TC/BC)</span><small>Adds residence time!</small></div><span
+                class="link"></span>
+              <div class="node">NIC PHY stamp<small>Zero OS jitter</small></div>
+            </div>
+            <div class="lane" aria-hidden="true"><span class="pk"></span></div>
+            <div class="lane-labels"><span>send (HW stamp)</span><span>residence time corrected</span><span>HW
+                stamp</span></div>
+            <p><strong>Breakthrough:</strong> NIC hardware stamps frames right at the physical wire, and Transparent
+              Clocks subtract switch delay → <strong>&lt; 100 ns precision.</strong></p>
+            <p class="mono">Sync · Follow_Up · Delay_Req · Delay_Resp (<span
+                data-tip="Best Master Clock Algorithm: every node compares announced clock quality and automatically elects the grandmaster"
+                tabindex="0">BMCA</span> auto-elects master)</p>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:20px">
+          <p class="label">PTP message exchange — Sync · Follow_Up · Delay_Req · Delay_Resp</p>
+          <div class="grid-2">
+            <div>
+              <svg class="ptp-svg" viewBox="0 0 600 262" role="img"
+                aria-label="Sequence diagram of a PTP exchange between grandmaster and slave with timestamps t1 to t4">
+                <defs>
+                  <marker id="ptpA0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7"
+                    orient="auto">
+                    <path d="M0,1 L10,5 L0,9z" fill="#10B981" />
+                  </marker>
+                  <marker id="ptpA1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7"
+                    orient="auto">
+                    <path d="M0,1 L10,5 L0,9z" fill="#14B8A6" />
+                  </marker>
+                  <marker id="ptpA2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7"
+                    orient="auto">
+                    <path d="M0,1 L10,5 L0,9z" fill="#F59E0B" />
+                  </marker>
+                  <marker id="ptpA3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7"
+                    orient="auto">
+                    <path d="M0,1 L10,5 L0,9z" fill="#8B5CF6" />
+                  </marker>
+                </defs>
+                <rect class="host master" x="80" y="6" width="120" height="30" rx="6" /><text class="host-text" x="140"
+                  y="26" text-anchor="middle">Grandmaster</text>
+                <rect class="host" x="390" y="6" width="120" height="30" rx="6" /><text class="host-text" x="450" y="26"
+                  text-anchor="middle">Slave</text>
+                <line class="tl" x1="140" y1="40" x2="140" y2="256" />
+                <line class="tl" x1="450" y1="40" x2="450" y2="256" />
+                <g id="ptpMsgs"></g>
+                <g id="ptpStamps"></g>
+                <circle id="ptpDot" class="pkt m-sync" cx="140" cy="62" r="7" style="opacity:0" />
+              </svg>
+              <div class="controls">
+                <button class="btn primary" id="ptpPlay" type="button" aria-pressed="true">❚❚ Pause</button>
+                <button class="btn" id="ptpStep" type="button">Step ▸</button>
+                <button class="btn" id="ptpReplay" type="button">↺ Replay</button>
+              </div>
+              <div class="step-note" id="ptpNote" aria-live="polite"></div>
+            </div>
+            <div>
+              <div class="presets" role="group" aria-label="PTP presets">
+                <button class="btn sm" type="button" data-ptp="ideal">HW + Transparent Clock</button>
+                <button class="btn sm" type="button" data-ptp="plain">Plain switch</button>
+                <button class="btn sm" type="button" data-ptp="sw">Software stamps</button>
+                <button class="btn sm" type="button" data-ptp="asym">Asymmetric fibre</button>
+              </div>
+              <div class="slider"><span>True offset (slave − master)</span><output id="ptpOffO"></output><input
+                  type="range" id="ptpOff" min="-5000" max="5000" step="10" aria-label="True offset in nanoseconds">
+              </div>
+              <div class="slider"><span>Forward delay (master → slave)</span><output id="ptpFwdO"></output><input
+                  type="range" id="ptpFwd" min="0" max="5000" step="10" aria-label="Forward delay in nanoseconds"></div>
+              <div class="slider"><span>Return delay (slave → master)</span><output id="ptpBackO"></output><input
+                  type="range" id="ptpBack" min="0" max="5000" step="10" aria-label="Return delay in nanoseconds"></div>
+              <div class="slider"><span>Switch queueing (max per hop)</span><output id="ptpQO"></output><input
+                  type="range" id="ptpQ" min="0" max="100000" step="500" aria-label="Switch queueing in nanoseconds">
+              </div>
+              <div class="controls">
+                <label><input type="checkbox" id="ptpSw"> Software timestamps</label>
+                <label><input type="checkbox" id="ptpTc"> Transparent Clock</label>
+                <label><input type="checkbox" id="ptpOne"> One-step (no Follow_Up)</label>
+              </div>
+              <div class="stats">
+                <div class="stat"><small>Offset estimate</small><b id="ptpROff">—</b></div>
+                <div class="stat"><small>Path delay</small><b id="ptpRDly">—</b></div>
+                <div class="stat"><small>Error (last)</small><b id="ptpRErr">—</b></div>
+                <div class="stat"><small>RMS error</small><b id="ptpRRms">—</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="formulas" id="ptpFormulas"></div>
+          <div class="verdict" id="ptpVerdict" aria-live="polite"></div>
+        </div>
+
+        <h3 class="h3">Main differences: NTP vs PTP</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Dimension</th>
+                <th scope="col">NTP (RFC 5905)</th>
+                <th scope="col">PTP (IEEE 1588)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Typical accuracy</th>
+                <td>~1–10 ms (Internet/WAN) · ~0.5 ms (LAN)</td>
+                <td><strong style="color:var(--good)">Sub-microsecond (&lt; 100 ns) on dedicated LAN</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">Timestamping layer</th>
+                <td>Software (OS kernel / user-space daemon)</td>
+                <td>Hardware (NIC MAC / PHY chip at wire level)</td>
+              </tr>
+              <tr>
+                <th scope="row">Switch support</th>
+                <td>None needed — switches are opaque black boxes</td>
+                <td>PTP-aware Boundary &amp; Transparent Clocks measure residence time</td>
+              </tr>
+              <tr>
+                <th scope="row">Topology &amp; scope</th>
+                <td>Stratum 0–15 hierarchy · UDP/123 · WAN &amp; LAN</td>
+                <td>Grandmaster (BMCA) · L2 Ethernet / UDP multicast · LAN</td>
+              </tr>
+              <tr>
+                <th scope="row">Primary use cases</th>
+                <td>Servers, logs, TLS certs, Kerberos auth, everyday IT</td>
+                <td>5G telecom, HFT trading, power grids, robotics, particle physics</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <div class="footer-bar">
+      <b>PRECISION:</b><span style="color:#FDE68A">10⁻¹ s (Wall)</span>→<span style="color:#7DD3FC">10⁻³ s (Quartz 32
+        kHz)</span>→<span style="color:#C7D2FE">10⁻⁹ s (Atomic)</span>
+      <span style="color:#64748B">│</span><b>SYNC:</b><span style="color:#A5B4FC">NTP ~1–10 ms (WAN)</span>vs<span
+        style="color:#6EE7B7">PTP &lt;100 ns (HW LAN)</span>
+    </div>
+    <p class="foot-links">Static version: <a href="ntp-infographic.svg">ntp-infographic.svg</a></p>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
