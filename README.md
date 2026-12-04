@@ -1,3 +1,3 @@
-Live page: https://ivankuchin.github.io/ntp/html/
+Live page: https://ivankuchin.github.io/ntp/
 
-![NTP Infographic](infographics/infographics/ntp-infographic.svg)
+![NTP Infographic](infographics/ntp-infographic.svg)
